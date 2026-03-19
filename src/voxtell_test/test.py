@@ -42,16 +42,16 @@ if __name__ == "__main__":
     # Select device
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     print(device)
-    panther_directory = "/home/anastasiia/MasterThesis/external_data/Imaging/Panther/nnUNet_raw/Dataset090_PantherTask1/imagesTr"
-    output_directory = "/home/anastasiia/MasterThesis/voxtell-test/output"
+    panther_directory = "/home/derzhana/MEN1/test-tumor"
+    output_directory = "/home/derzhana/MEN1/voxtell-test-tumor"
     # Initialize predictor
     predictor = VoxTellPredictor(
-    model_dir="/home/anastasiia/MasterThesis/voxtell-web-plugin/models/voxtell_v1.1",
+    model_dir="/home/derzhana/MEN1/voxtell-test/voxtell_v1.1",
     device=device
     )
 
     # Define text prompts
-    text_prompts = ["Pancreas", "Pancreatic Tumor" ]
+    text_prompts = ["Pancreas", "Pancreatic NET Lesion" ]
 
     # Load image
     image_paths = [os.path.join(panther_directory, f) for f in os.listdir(panther_directory)]
